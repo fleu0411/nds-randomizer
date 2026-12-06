@@ -1,0 +1,36 @@
+# Build / cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+pyi_out/
+pyi_work/
+*.spec
+build/
+dist/
+out/
+.target/
+
+# Game files and dumps — never commit these
+*.nds
+*.srl
+*.sav
+*.dsv
+*.dst
+*.narc
+arm9.bin
+arm7.bin
+overlay_*.bin
+roms/
+ref/
+winbuild/
+release/
+
+# Local / OS
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/

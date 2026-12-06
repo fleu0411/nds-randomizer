@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NDS Randomizer — true-random wild encounters for Pokémon DS games</title>
+  <meta name="description" content="A Windows randomizer for Pokémon Black, White, Black 2, White 2, Boundless, HeartGold, SoulSilver, Platinum, Diamond, and Pearl. True-random wild encounters, random starters, and random trainers. Bring your own legally dumped ROM.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-dots" aria-hidden="true"></div>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#">
+        <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#1a1218" stroke="#f6f1e8" stroke-width="2"/>
+          <path d="M2 32a30 30 0 0 1 60 0H2z" fill="#d32f2f"/>
+          <path d="M2 32h60" stroke="#1a1218" stroke-width="6"/>
+          <circle cx="32" cy="32" r="11" fill="#f6f1e8" stroke="#1a1218" stroke-width="5"/>
+          <circle cx="32" cy="32" r="5" fill="none" stroke="#1a1218" stroke-width="2"/>
+        </svg>
+        <span>NDS Randomizer</span>
+      </a>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#games">Games</a>
+        <a href="#start">Quick start</a>
+        <a href="#limits">Limits</a>
+        <a href="https://github.com/fleu0411/nds-randomizer">GitHub</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <p class="kicker">v0.4.3 · Windows</p>
+        <h1>True-random wild encounters for Pokémon DS games.</h1>
+        <p class="lead">Every wild battle rolls a fresh 1-in-N pick at the moment you run into it. Pair that with random starters, random trainers, and a pile of optional tweaks — then start a new adventure on a ROM you already own.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/fleu0411/nds-randomizer/releases/latest/download/NDSRandomizer-v0.4.3-win64.zip">
+            Download v0.4.3 for Windows
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/fleu0411/nds-randomizer">View source</a>
+        </div>
+        <p class="note">No ROMs included. Drag and drop your own legally dumped <span class="path">.nds</span> file. Windows may warn about an unknown publisher — choose More info, then Run anyway.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 320 320" role="img" aria-label="">
+          <defs>
+            <radialGradient id="glow" cx="50%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#d32f2f" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#d32f2f" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="160" cy="160" r="150" fill="url(#glow)"/>
+          <circle cx="160" cy="160" r="118" fill="#1a1218" stroke="#f6f1e8" stroke-width="6"/>
+          <path d="M42 160a118 118 0 0 1 236 0H42z" fill="#d32f2f"/>
+          <path d="M42 160h236" stroke="#1a1218" stroke-width="18"/>
+          <circle cx="160" cy="160" r="42" fill="#f6f1e8" stroke="#1a1218" stroke-width="14"/>
+          <circle cx="160" cy="160" r="18" fill="none" stroke="#1a1218" stroke-width="6"/>
+          <circle cx="148" cy="148" r="8" fill="#fff" opacity="0.55"/>
+        </svg>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>Features</h2>
+      <p class="section-lead">The wild hook is always on. Everything else is optional, saved in presets, and can be shared as a short settings code.</p>
+      <div class="grid">
+        <article class="card">
+          <div class="icon-dot" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7" fill="none" stroke="#d32f2f" stroke-width="2"/><path d="M2 9h14" stroke="#d32f2f" stroke-width="2"/><circle cx="9" cy="9" r="2.4" fill="#d32f2f"/></svg>
+          </div>
+          <h3>True-random wilds</h3>
+          <p>Uniform 1-in-N at encounter time — not a shuffled deck. Levels stay from the original tables. Optional legendary and generation filters on the games that support them.</p>
+        </article>
+        <article class="card">
+          <div class="icon-dot" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 18 18"><rect x="2" y="4" width="4.5" height="10" rx="1" fill="#d32f2f"/><rect x="6.8" y="4" width="4.5" height="10" rx="1" fill="#f6f1e8"/><rect x="11.5" y="4" width="4.5" height="10" rx="1" fill="#e6c36a"/></svg>
+          </div>
+          <h3>Random starters</h3>
+          <p>Three random species, or pick your own. Art, names, cries, and captions update. Keep them secret, or reveal them. Platinum, Diamond, and Pearl can offer a six-choice draft.</p>
+        </article>
+        <article class="card">
+          <div class="icon-dot" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 18 18"><circle cx="6" cy="7" r="3" fill="#f6f1e8"/><circle cx="12" cy="7" r="3" fill="#e6c36a"/><circle cx="9" cy="12" r="3" fill="#d32f2f"/></svg>
+          </div>
+          <h3>Random trainers</h3>
+          <p>Fully random, similar strength, or same type. Keep or strip moves, set a level slider, and optionally have your rival follow your starter.</p>
+        </article>
+        <article class="card">
+          <div class="icon-dot" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 13 L9 3 L15 13 Z" fill="none" stroke="#e6c36a" stroke-width="2"/></svg>
+          </div>
+          <h3>Difficulty presets</h3>
+          <p>Easy, Normal, Hard, Brutal, or a boss-rush mix. Gym type lock, rival scaling, and stronger bosses when you want a tougher run.</p>
+        </article>
+        <article class="card">
+          <div class="icon-dot" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 18 18"><path d="M4 14 V4 h6 a4 4 0 0 1 0 8 H4" fill="none" stroke="#f6f1e8" stroke-width="2"/></svg>
+          </div>
+          <h3>Moves &amp; Pokémon data</h3>
+          <p>Random moves and abilities, a guaranteed good starter attack, trade evolutions without trading, and the option to make every TM learnable.</p>
+        </article>
+        <article class="card">
+          <div class="icon-dot" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6" fill="none" stroke="#6ecb8b" stroke-width="2"/><path d="M6 9 l2 2 4-4" fill="none" stroke="#6ecb8b" stroke-width="2"/></svg>
+          </div>
+          <h3>Quality of life</h3>
+          <p>Faster text, always run, EXP and catch multipliers, faster eggs, a shiny boost, perfect starter IVs, a spoiler log, and a copy-paste settings code.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="games">
+      <h2>Supported games</h2>
+      <p class="section-lead">US dumps, plus one well-known Black 2 hack. Bring a clean ROM — already-randomized files are refused.</p>
+      <div class="games">
+        <span class="game">Black</span>
+        <span class="game">White</span>
+        <span class="game">Black 2</span>
+        <span class="game">White 2</span>
+        <span class="game">Pokémon Boundless <em>v1.0.9</em></span>
+        <span class="game">HeartGold</span>
+        <span class="game">SoulSilver</span>
+        <span class="game">Platinum</span>
+        <span class="game">Diamond</span>
+        <span class="game">Pearl</span>
+      </div>
+    </section>
+
+    <section id="start">
+      <h2>Quick start</h2>
+      <ol class="steps">
+        <li>
+          <span class="num">1</span>
+          <p><strong>Get the app and a ROM you already own.</strong> Download the Windows zip and unzip it. You must supply a legally dumped <span class="path">.nds</span> file — this project never ships game data.</p>
+        </li>
+        <li>
+          <span class="num">2</span>
+          <p><strong>Drag and drop, then randomize.</strong> Open <span class="path">NDSRandomizer.exe</span>, drop your ROM onto the window, pick a preset or your own options, and click Randomize!</p>
+        </li>
+        <li>
+          <span class="num">3</span>
+          <p><strong>Start a new game.</strong> Load the new ROM in your DS or emulator and begin a fresh save. Old saves keep the old starter and story state.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="limits">
+      <h2>Known limits</h2>
+      <ul class="limits">
+        <li><p>In Platinum, Diamond, and Pearl, the wild hook does not have room for a legendary filter, so <strong>legendaries can appear in the wild</strong>.</p></li>
+        <li><p><strong>Perfect starter IVs</strong> are not available in HeartGold or SoulSilver. On games that support them, other story gift Pokémon get perfect IVs too.</p></li>
+        <li><p><strong>Fastest text</strong> is Black 2, White 2, and Boundless only. <strong>Starter draft</strong> is Platinum, Diamond, and Pearl only. Field items and static encounters are not randomized in HeartGold or SoulSilver.</p></li>
+        <li><p>In <strong>Boundless</strong>, a rare freeze was seen as one shiny battle started. It did not repeat and may be a quirk of the hack. Save often.</p></li>
+        <li><p>Skip intro, starting items, a Nuzlocke dupes clause, and badge level caps are not offered yet.</p></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Disclaimer</h2>
+      <div class="disclaimer">
+        <p>NDS Randomizer includes no ROMs, no ROM data, and no Nintendo artwork. You must use a dump you are legally allowed to have. This is an unofficial fan project and is not affiliated with, endorsed by, or associated with Nintendo, Game Freak, or The Pokémon Company. Pokémon and all related names and marks are trademarks of their respective owners. The software is provided under the MIT License, as-is, without warranty.</p>
+      </div>
+    </section>
+
+    <footer>
+      <div>NDS Randomizer v0.4.3 · MIT License · made by Connor</div>
+      <div>
+        <a href="https://github.com/fleu0411/nds-randomizer">GitHub</a>
+        ·
+        <a href="https://github.com/fleu0411/nds-randomizer/releases">Releases</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
