@@ -4,12 +4,15 @@ from dataclasses import dataclass, field, asdict
 from .romfs import Rom
 from . import gen5, gen5bw1, gen4, qol, fielditems, statics
 
-VERSION = '0.4.3'
+VERSION = '0.4.4'
 
 @dataclass
 class Options:
     seed: int | None = None
-    # wild: the true-random 1/N hook is ALWAYS applied; these only filter the pool (default: no filter)
+    # wild: true-random 1/N encounter hook. On by default so existing runs stay the same.
+    # Turn it off to leave the original encounter tables untouched. The two fields below
+    # only filter that pool, and only while the hook is on.
+    wild: bool = True
     wild_exclude_legendaries: bool = False
     wild_max_gen: int = 9
     # trainers
@@ -191,10 +194,14 @@ def randomize(data, opts, log=print):
         starter_names = [sp.name.get(x, str(x)) for x in starters]
     if opts.trainers and not skip('trainers', True):
         h.randomize_trainers(R('trainers'), opts, starters)
-    ids = [i for i in sp.ids if sp.gen(i) <= opts.wild_max_gen]
-    excl = [i for i in ids if sp.legendary(i)] if opts.wild_exclude_legendaries and not skip('wild_exclude_legendaries', True) else []
-    h.patch_wild(ids, excl)
-    summary['wild_species'] = len(ids) - len(excl)
+    if opts.wild:
+        ids = [i for i in sp.ids if sp.gen(i) <= opts.wild_max_gen]
+        excl = [i for i in ids if sp.legendary(i)] if opts.wild_exclude_legendaries and not skip('wild_exclude_legendaries', True) else []
+        h.patch_wild(ids, excl)
+        summary['wild_species'] = len(ids) - len(excl)
+    else:
+        summary['notes'].append('true-random wild encounters off (original tables kept)')
+        log('Wild encounters: original tables kept (universal true-random hook off)')
     if (opts.moves_levelup or opts.moves_tms or opts.moves_4_start or opts.moves_starter_good) and not skip('moves', True):
         h.randomize_moves(R('moves'), opts, starters if opts.starters else [])
     if opts.trade_evos and not skip('trade_evos', True): h.trade_evos_to_level()

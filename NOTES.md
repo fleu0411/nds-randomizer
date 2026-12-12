@@ -71,7 +71,7 @@
   Original art only. Check under Wine + Windows DPI scaling; screenshot (Xvfb not installed: apt install xvfb imagemagick?).
 - QUEUED (after current priorities, before full release): feature review for Gen 4/5 (base stats shuffle/random
   keep-BST, types, evolutions, TM/tutor tweaks, static/trade/gift, wild held items, Pokemon limits, misc tweaks, log format).
-  Keep the always-on wild hook. License is MIT. Source stays in the release zip.
+  The plan at this point was to keep the wild hook always on. v0.4.4 later made it optional (see the note at the end of this file). License is MIT. Source stays in the release zip.
 
 ## 2026-12-05 12:40 EST  Gen 4 trainers + difficulty; CLEAN-ROOM pass started (no third-party randomizer code, tables, or credit; MIT license)
 - ndsrand/trainers.py: shared engine (Gen 4 + Gen 5). Round-trip parse/build byte-identical on all 5 families.
@@ -155,3 +155,4 @@
 - v0.4.2 Gen5 perfect IVs: gift builder (W2 ov12 fn 0x021572F0, Black ov10 fn 0x0215C40C) calls create(sp, lv, id, 0, [sp]=-1 IVs...). 20-byte rewrite puts 0x3FFFFFFF (mvns 0; lsrs #2) in [sp]. Found via write-watch on the party slot + stack return addresses (tmp/watch2.py). Verified W2 + Black by RAM-patching those exact bytes at function entry (tmp/ivtest.py): Illumise 31x6 (vanilla 2/5/8/25/5/12). The c8/a6 states already have the overlay resident, so the ROM build itself can't be loaded from them.
 - v0.4.3 shiny crash report: patch = one byte (cmp r0,#8 -> #255) in IsShiny (W2 0x0201CE1C, B2/Boundless 0x0201CDF0, B 0x02017EF0, W 0x02017F0C, Pt 0x02075E50, DP 0x02068AC4, HGSS 0x02070080). Only shiny check in W2 arm9+all overlays (pattern scan). Callers in a W2 wild encounter: wild PID roll loop (ov36 0x021A0E4E, stops at first shiny) + PP_CheckRare.
 - Tests (harness tmp/harn.py = b2patch/test/harness.py + EXTRA pokes + OLDROM FAT fix + SPECIES; W2 variant +0x40 ov36 addrs): W2 sh_w2 x32, forced shiny (bhs->nop), 30 wild battles + flee: OK (sparkle shown). Pt pt_v3 forced shiny double: OK. Boundless: 11 battles OK then one freeze at battle intro vs shiny Centiskorch (int 846); not reproduced alone (shiny/normal 846, vanilla ROM). Earlier "crash" was a test artifact: savestate FAT cache from another build -> overlay reload garbage (always use OLDROM/stepfat).
+- v0.4.4: the universal true-random wild hook is optional (`Options.wild`, default True). Off skips `patch_wild` only; starters, trainers, moves, shops, and QoL still run. GUI: Wild tab checkbox. CLI: `--no-wild` or `--set wild=false`. An already-patched ROM is still refused.

@@ -244,7 +244,7 @@ class Gen4:
             self.rom.put_narc(self.personal_path, files); self.personal = files
         d = L['data']; d[L['off']:L['off'] + len(code)] = code
         self.rom.put_overlay(L['ent'], d)
-        self.log('Wild hook (always on): %d bytes at 0x%08X -> uniform random species from %d%s'
+        self.log('Wild hook: %d bytes at 0x%08X -> uniform random species from %d%s'
                  % (len(code), L['ent'][1] + L['off'], len(ids) - len(exclude),
                     ' (%d excluded by re-roll)' % len(exclude) if exclude else ''))
         return code

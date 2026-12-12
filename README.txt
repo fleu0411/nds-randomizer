@@ -1,4 +1,4 @@
-NDS True Random Randomizer v0.3.4
+NDS True Random Randomizer v0.4.4
 =================================
 Black 2 / White 2 are the supported, tested games. Everything marked
 EXPERIMENTAL below works in my code checks but has not been fully play-tested yet: keep a backup
@@ -17,9 +17,11 @@ Game support
   Options that a game doesn't support yet are skipped with a note in the log.
 
 What it does
-  * Wild encounters: ALWAYS true random. Every wild battle rolls a uniform 1-in-N pick over every
+  * Wild encounters: true random by default. Every wild battle rolls a uniform 1-in-N pick over every
     valid species at the moment of the encounter (no shuffle deck, repeats allowed), levels from the
-    original tables. Optional filters (off by default): exclude legendaries, limit generations.
+    original tables. Turn it off with the "Universal true-random wild encounters" checkbox on the
+    Wild tab, or --no-wild / --set wild=false on the command line, to keep the original tables.
+    Optional filters (off by default, and only while the hook is on): exclude legendaries, limit generations.
   * Trainers: random teams (fully random / similar strength / same type, keep or strip movesets,
     legendaries on/off, generation limit, rival follows your starter, remove items, level change %
     from -50% to +100%, "random trainer classes" = any trainer may use any species).
@@ -92,7 +94,8 @@ Command line
   ndsrandomizer-cli.exe -i in.nds -o out.nds --difficulty hard --rival-scaling --exp 2 --catch 2
   ndsrandomizer-cli.exe -i in.nds -o out.nds --shiny 8 --money 20000
   ndsrandomizer-cli.exe -i in.nds -o out.nds --code NDSR1-...
-  ndsrandomizer-cli.exe --help                           (all options; --set key=value sets any preset key)
+  ndsrandomizer-cli.exe -i in.nds -o out.nds --no-wild   (original wild tables; other options still apply)
+  ndsrandomizer-cli.exe --help                           (all options; --set key=value sets any preset key, including wild=false)
 
 Notes
   * Online/co-op tools that check the ROM's SHA1 will see a modified ROM (same seed+settings = same SHA1).
@@ -122,3 +125,9 @@ v0.4.3 - shiny crash check
   One Boundless battle (vs a shiny Centiskorch) froze once in a long run but did not repeat with the same
   species shiny or normal, so it looks like a rare Boundless-side issue. Save often in Boundless.
   If a crash happens again, note the game, the Pokemon and what you pressed, and keep the save.
+
+v0.4.4
+  The universal true-random wild hook can be turned off. It is on by default, so older presets and
+  settings codes behave as before. Off skips only that hook: starters, trainers, moves, shops, and
+  QoL options still apply. The Windows zip published as v0.4.3 does not include this switch; a new
+  release build is required before the downloadable exe matches this file.

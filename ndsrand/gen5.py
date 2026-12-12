@@ -178,7 +178,7 @@ class Gen5B2W2:
         d = self.ov_data; o = self.hook_off
         d[o:o + len(code)] = code
         self.rom.put_overlay(self.ov_ent, d)
-        self.log('Wild hook (always on): %d bytes at 0x%08X -> uniform random species from %d%s'
+        self.log('Wild hook: %d bytes at 0x%08X -> uniform random species from %d%s'
                  % (len(code), self.ov_ent[1] + self.hook_off, len(ids) - len(exclude),
                     ' (%d excluded by re-roll)' % len(exclude) if exclude else ''))
         return code
