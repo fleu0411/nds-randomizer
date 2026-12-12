@@ -14,7 +14,7 @@ class App(tk.Tk):
         super().__init__()
         self.title('NDS True Random Randomizer v' + core.VERSION)
         fam = theme.apply(self)
-        theme.banner(self, fam, 'NDS True Random Randomizer', 'v%s  -  true-random 1/N wild encounters for Gen 4 / Gen 5 DS games' % core.VERSION)
+        theme.banner(self, fam, 'NDS True Random Randomizer', 'v%s  -  optional true-random 1/N wild encounters for Gen 4 / Gen 5 DS games' % core.VERSION)
         self.q = queue.Queue()
         self.v = {}            # option name -> tk variable
         pad = dict(padx=6, pady=2)
@@ -61,12 +61,30 @@ class App(tk.Tk):
         def note(t, text):
             ttk.Label(t, text=text, style='Card.TLabel', foreground=theme.MUTED, wraplength=660).grid(row=t.r, column=0, columnspan=4, sticky='w', **pad); t.r += 1
 
+        st = ttk.Style()
+        st.configure('WildToggle.TCheckbutton', font=(fam, 11, 'bold'), background=theme.WHITE, padding=(2, 6))
+        st.map('WildToggle.TCheckbutton', background=[('active', theme.WHITE)],
+               indicatorcolor=[('selected', theme.RED), ('!selected', theme.WHITE)])
         w = tab('Wild')
-        note(w, 'True random is always on: every wild encounter rolls a uniform 1/N pick over all valid species at the '
+        self.v['wild'] = tk.BooleanVar(value=True)
+        self.wild_toggle = ttk.Checkbutton(
+            w, text='Universal true-random wild encounters', style='WildToggle.TCheckbutton',
+            variable=self.v['wild'], command=self.sync_wild_filters)
+        self.wild_toggle.grid(row=w.r, column=0, columnspan=4, sticky='w', **pad); w.r += 1
+        note(w, 'On by default. Every wild encounter rolls a uniform 1/N pick over all valid species at the '
                 'moment of the encounter (no shuffle deck), with the levels from the original tables. '
-                'The filters below are optional and only remove species from the pool.')
-        chk(w, 'wild_exclude_legendaries', 'Exclude legendaries / mythicals / Ultra Beasts (re-rolls them, still uniform over the rest)')
-        combo(w, 'wild_max_gen', 'Species allowed:', GENS)
+                'Turn this off to keep the original wild encounter tables. '
+                'The filters below only apply while true-random wilds are on.')
+        self.v['wild_exclude_legendaries'] = tk.BooleanVar()
+        self.wild_legend = ttk.Checkbutton(
+            w, text='Exclude legendaries / mythicals / Ultra Beasts (re-rolls them, still uniform over the rest)',
+            variable=self.v['wild_exclude_legendaries'])
+        self.wild_legend.grid(row=w.r, column=0, columnspan=4, sticky='w', **pad); w.r += 1
+        self.v['wild_max_gen'] = tk.StringVar()
+        self.wild_gen_lbl = ttk.Label(w, text='Species allowed:', style='Card.TLabel')
+        self.wild_gen_lbl.grid(row=w.r, column=0, sticky='w', **pad)
+        self.wild_gen = ttk.Combobox(w, textvariable=self.v['wild_max_gen'], values=GENS, state='readonly', width=14)
+        self.wild_gen.grid(row=w.r, column=1, sticky='w', **pad); w.r += 1
         note(w, 'DexNav, Hidden Grottos, gifts and static encounters are not changed.')
 
         t = tab('Trainers')
@@ -189,6 +207,13 @@ class App(tk.Tk):
         cust = d.get('starter_custom') or []
         for k in range(3): self.st_names[k].set(cust[k] if k < len(cust) else '')
         self.seed.set('' if d.get('seed') is None else str(d['seed']))
+        self.sync_wild_filters()
+    def sync_wild_filters(self):
+        """Legendary and generation filters only apply while the universal wild hook is on."""
+        on = bool(self.v['wild'].get())
+        self.wild_legend.configure(state='normal' if on else 'disabled')
+        self.wild_gen.configure(state='readonly' if on else 'disabled')
+        self.wild_gen_lbl.configure(foreground=theme.DARK if on else theme.MUTED)
     def collect(self):
         d = {}
         for k, var in self.v.items():

@@ -11,6 +11,8 @@ def add_args(p):
     p.add_argument('--seed', type=lambda s: int(s, 0))
     p.add_argument('--set', action='append', default=[], metavar='KEY=VALUE',
                    help='set any option, e.g. --set trainer_level_boost=20 (see a saved preset for all keys)')
+    p.add_argument('--no-wild', action='store_true',
+                   help='keep the original wild encounter tables (turn off the true-random hook; on by default)')
     p.add_argument('--wild-exclude-legendaries', action='store_true'); p.add_argument('--wild-max-gen', type=int)
     p.add_argument('--no-trainers', action='store_true')
     p.add_argument('--trainer-mode', choices=['random', 'similar', 'type'])
@@ -82,7 +84,7 @@ def opts_from_args(a):
              'fast_eggs': a.fast_eggs, 'field_items': a.field_items, 'static_pokemon': a.statics, 'static_story': a.statics_story, 'battle_anims_off': a.anims_off, 'force_set_mode': a.set_mode, 'random_types': a.random_types, 'wild_held_items': a.wild_held_items, 'random_tm_compat': a.random_tm_compat, 'random_evolutions': a.random_evolutions, 'mart_candy_stones': a.mart_candy_stones}
     for k, v in flags.items():
         if v: d[k] = True
-    for k, v in {'trainers': a.no_trainers, 'trainer_strip_moves': a.keep_trainer_moves, 'trainer_legendaries': a.no_trainer_legendaries,
+    for k, v in {'wild': a.no_wild, 'trainers': a.no_trainers, 'trainer_strip_moves': a.keep_trainer_moves, 'trainer_legendaries': a.no_trainer_legendaries,
                  'rival_consistent': a.no_rival_consistent, 'starters': a.no_starters, 'starter_legendaries': a.no_starter_legendaries}.items():
         if v: d[k] = False
     for k in ('seed', 'wild_max_gen', 'trainer_mode', 'trainer_bst_pct', 'trainer_max_gen', 'trainer_level_boost',

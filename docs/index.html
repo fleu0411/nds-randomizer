@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NDS Randomizer — true-random wild encounters for Pokémon DS games</title>
-  <meta name="description" content="A Windows randomizer for Pokémon Black, White, Black 2, White 2, Boundless, HeartGold, SoulSilver, Platinum, Diamond, and Pearl. True-random wild encounters, random starters, and random trainers. Bring your own legally dumped ROM.">
+  <meta name="description" content="A Windows randomizer for Pokémon Black, White, Black 2, White 2, Boundless, HeartGold, SoulSilver, Platinum, Diamond, and Pearl. True-random wild encounters (on by default, and you can turn them off), random starters, and random trainers. Bring your own legally dumped ROM.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -33,16 +33,16 @@
 
     <section class="hero">
       <div>
-        <p class="kicker">v0.4.3 · Windows</p>
+        <p class="kicker">Source v0.4.4 · Windows zip v0.4.3</p>
         <h1>True-random wild encounters for Pokémon DS games.</h1>
-        <p class="lead">Every wild battle rolls a fresh 1-in-N pick at the moment you run into it. Pair that with random starters, random trainers, and a pile of optional tweaks — then start a new adventure on a ROM you already own.</p>
+        <p class="lead">Every wild battle can roll a fresh 1-in-N pick at the moment you run into it. That universal hook is on by default, and you can turn it off. Pair it with random starters, random trainers, and a pile of optional tweaks — then start a new adventure on a ROM you already own.</p>
         <div class="actions">
           <a class="btn btn-primary" href="https://github.com/fleu0411/nds-randomizer/releases/latest/download/NDSRandomizer-v0.4.3-win64.zip">
             Download v0.4.3 for Windows
           </a>
           <a class="btn btn-ghost" href="https://github.com/fleu0411/nds-randomizer">View source</a>
         </div>
-        <p class="note">No ROMs included. Drag and drop your own legally dumped <span class="path">.nds</span> file. Windows may warn about an unknown publisher — choose More info, then Run anyway.</p>
+        <p class="note">The Windows zip is still v0.4.3. That build keeps true-random wilds on and has no switch. Turning them off is in source v0.4.4 and needs a new Windows release build before this download includes it. No ROMs included. Drag and drop your own legally dumped <span class="path">.nds</span> file. Windows may warn about an unknown publisher — choose More info, then Run anyway.</p>
       </div>
       <div class="hero-art" aria-hidden="true">
         <svg viewBox="0 0 320 320" role="img" aria-label="">
@@ -65,14 +65,14 @@
 
     <section id="features">
       <h2>Features</h2>
-      <p class="section-lead">The wild hook is always on. Everything else is optional, saved in presets, and can be shared as a short settings code.</p>
+      <p class="section-lead">True-random wild encounters are on by default, and a switch turns them off. Everything else is optional too, saved in presets, and can be shared as a short settings code.</p>
       <div class="grid">
         <article class="card">
           <div class="icon-dot" aria-hidden="true">
             <svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7" fill="none" stroke="#d32f2f" stroke-width="2"/><path d="M2 9h14" stroke="#d32f2f" stroke-width="2"/><circle cx="9" cy="9" r="2.4" fill="#d32f2f"/></svg>
           </div>
           <h3>True-random wilds</h3>
-          <p>Uniform 1-in-N at encounter time — not a shuffled deck. Levels stay from the original tables. Optional legendary and generation filters on the games that support them.</p>
+          <p>Uniform 1-in-N at encounter time — not a shuffled deck. On by default. Uncheck <strong>Universal true-random wild encounters</strong> on the Wild tab, or pass <span class="path">--no-wild</span>, to keep the original encounter tables. Levels stay from the original tables. Legendary and generation filters apply only while the hook is on.</p>
         </article>
         <article class="card">
           <div class="icon-dot" aria-hidden="true">
@@ -138,7 +138,7 @@
         </li>
         <li>
           <span class="num">2</span>
-          <p><strong>Drag and drop, then randomize.</strong> Open <span class="path">NDSRandomizer.exe</span>, drop your ROM onto the window, pick a preset or your own options, and click Randomize!</p>
+          <p><strong>Drag and drop, then randomize.</strong> Open <span class="path">NDSRandomizer.exe</span>, drop your ROM onto the window, pick a preset or your own options, and click Randomize! True-random wilds stay on unless you turn them off on the Wild tab.</p>
         </li>
         <li>
           <span class="num">3</span>
@@ -150,7 +150,7 @@
     <section id="limits">
       <h2>Known limits</h2>
       <ul class="limits">
-        <li><p>In Platinum, Diamond, and Pearl, the wild hook does not have room for a legendary filter, so <strong>legendaries can appear in the wild</strong>.</p></li>
+        <li><p>In Platinum, Diamond, and Pearl, the wild hook does not have room for a legendary filter, so <strong>legendaries can appear in the wild</strong> while true-random wilds are on.</p></li>
         <li><p><strong>Perfect starter IVs</strong> are not available in HeartGold or SoulSilver. On games that support them, other story gift Pokémon get perfect IVs too.</p></li>
         <li><p><strong>Fastest text</strong> is Black 2, White 2, and Boundless only. <strong>Starter draft</strong> is Platinum, Diamond, and Pearl only. Field items and static encounters are not randomized in HeartGold or SoulSilver.</p></li>
         <li><p>In <strong>Boundless</strong>, a rare freeze was seen as one shiny battle started. It did not repeat and may be a quirk of the hack. Save often.</p></li>
@@ -166,7 +166,7 @@
     </section>
 
     <footer>
-      <div>NDS Randomizer v0.4.3 · MIT License · made by Connor</div>
+      <div>NDS Randomizer source v0.4.4 · Windows zip v0.4.3 · MIT License · made by Connor</div>
       <div>
         <a href="https://github.com/fleu0411/nds-randomizer">GitHub</a>
         ·
